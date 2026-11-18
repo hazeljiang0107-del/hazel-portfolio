@@ -73,9 +73,6 @@ export function Cover() {
             Resume <Arrow />
           </a>
         </p>
-        <Hand className="mg-hero__hand" rot={-6} arrow>
-          about me is on the desk
-        </Hand>
       </div>
 
       {/* One desk: About first, then the project collage underneath. */}

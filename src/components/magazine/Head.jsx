@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
 import { Arrow } from '../redesign/ui'
-import { HAND } from '../../data/magazine'
-import { Hand } from './paper'
 
 /**
  * Magazine chapter header. The action goes straight to the case study.
@@ -17,9 +15,6 @@ export function MgHead({ c, total = 6 }) {
           {c.title}
         </h2>
         <p className="rd-head__s">{c.line}</p>
-        <Hand className="mg-head__hand" rot={-4} arrow>
-          {HAND[c.id]}
-        </Hand>
       </div>
       <div className="rd-head__r" data-rv style={{ '--d': '90ms' }}>
         <p className="rd-head__meta">

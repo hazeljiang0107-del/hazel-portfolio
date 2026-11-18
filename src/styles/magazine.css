@@ -256,12 +256,6 @@
   max-width: 34ch;
   font-size: clamp(15px, 1.25vw, 20px);
 }
-.mg-hero__hand {
-  position: absolute;
-  right: calc(var(--gut) + 70px);
-  bottom: 6px;
-  --hc: var(--gold-real);
-}
 
 /* cut-outs: paper border, tape, pointer parallax */
 .mg .rd-hc__in {
@@ -888,11 +882,6 @@
   height: 100%;
   background: var(--grain), var(--paper);
 }
-.mg-head__hand {
-  margin-top: 22px;
-  margin-right: 64px;
-  --hc: var(--gold-real);
-}
 .mg-head .rd-head__links {
   align-items: center;
 }
@@ -1117,10 +1106,6 @@
   .mg-mast span:last-child {
     display: none;
   }
-  .mg-hero__hand {
-    position: static;
-    margin: 18px 0 0 calc(var(--gut) * 0 + 4px);
-  }
   .mg-stage__stamp {
     width: 82px;
     height: 82px;
@@ -1161,9 +1146,6 @@
   .mg-wall__hand {
     position: static;
     margin-top: 16px;
-  }
-  .mg-head__hand {
-    margin-right: 0;
   }
   .mg-desk__about {
     grid-template-columns: 1fr;
