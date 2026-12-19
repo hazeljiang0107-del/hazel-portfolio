@@ -29,7 +29,7 @@ export function RiftShell({ title, children, desk = false }) {
   return (
     <div className="rf-root" id="top">
       <header className="rf-nav">
-        <Link className="rf-nav__brand" to="/preview/rift">
+        <Link className="rf-nav__brand" to="/">
           {SITE.name}
         </Link>
         <nav aria-label="Primary">

@@ -52,15 +52,17 @@ function Classic({ children }) {
 export default function App() {
   return (
     <Routes>
-      {/* Live: magazine homepage + redesigned case studies (self-contained, no site Layout). */}
-      <Route path="/" element={lazyPage(MagazineHome)} />
+      {/* Live: rift homepage + redesigned case studies (self-contained, no site Layout). */}
+      <Route path="/" element={lazyPage(RiftHome)} />
       <Route path="work" element={lazyPage(MagazineWork)} />
       <Route path="about" element={lazyPage(MagazineAbout)} />
       <Route path="preview/loop" element={lazyPage(LoopPreview)} />
       <Route path="preview/archive" element={lazyPage(ArchivePreview)} />
       <Route path="preview/editorial" element={lazyPage(EditorialHome)} />
-      <Route path="preview/rift" element={lazyPage(RiftHome)} />
+      <Route path="preview/rift" element={<Navigate to="/" replace />} />
       <Route path="preview/rift/work" element={lazyPage(RiftWork)} />
+      {/* Previous magazine homepage, kept for comparison. */}
+      <Route path="preview/magazine-home" element={lazyPage(MagazineHome)} />
       {/* Previous full-screen accent homepage, kept for comparison. */}
       <Route path="preview/stage-home" element={lazyPage(StageHome)} />
       <Route path="preview/stage-work" element={lazyPage(StageHome)} />
@@ -96,8 +98,8 @@ export default function App() {
       {/* Previous dark redesign homepage, kept for comparison. */}
       <Route path="preview/redesign-home" element={lazyPage(RedesignHome)} />
 
-      {/* The magazine + redesign previews are now the live pages. */}
-      <Route path="preview/magazine" element={<Navigate to="/" replace />} />
+      {/* The rift preview is now the live homepage; the magazine home lives at preview/magazine-home. */}
+      <Route path="preview/magazine" element={<Navigate to="/preview/magazine-home" replace />} />
       <Route path="preview/redesign" element={<Navigate to="/" replace />} />
       <Route path="preview/redesign/surveys-of-consumers" element={<Navigate to="/projects/surveys-of-consumers" replace />} />
       <Route path="preview/redesign/luminipet" element={<Navigate to="/projects/luminipet-shopify" replace />} />
