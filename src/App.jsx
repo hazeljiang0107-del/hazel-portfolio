@@ -13,6 +13,14 @@ const RedesignSocCase = lazy(() => import('./pages/preview/RedesignSocCase'))
 const RedesignCase = lazy(() => import('./pages/preview/RedesignCase'))
 const MagazineHome = lazy(() => import('./pages/preview/MagazineHome'))
 const MagazineWork = lazy(() => import('./pages/preview/MagazineWork'))
+const MagazineAbout = lazy(() => import('./pages/preview/MagazineAbout'))
+const LoopPreview = lazy(() => import('./pages/loop/LoopPreview'))
+const ArchivePreview = lazy(() => import('./pages/archive/ArchivePreview'))
+const EditorialHome = lazy(() => import('./pages/editorial/EditorialHome'))
+const RiftHome = lazy(() => import('./pages/rift/RiftHome'))
+const RiftWork = lazy(() => import('./pages/rift/RiftWork'))
+const StageHome = lazy(() => import('./pages/stage/StageHome'))
+const StageAbout = lazy(() => import('./pages/stage/StageAbout'))
 const PortfolioPreview = lazy(() => import('./pages/preview/PortfolioPreview'))
 const LuminiPetCaseStudyPreview = lazy(() => import('./pages/preview/LuminiPetCaseStudyPreview'))
 const LuminiPetVisualPreview = lazy(() => import('./pages/preview/LuminiPetVisualPreview'))
@@ -47,6 +55,16 @@ export default function App() {
       {/* Live: magazine homepage + redesigned case studies (self-contained, no site Layout). */}
       <Route path="/" element={lazyPage(MagazineHome)} />
       <Route path="work" element={lazyPage(MagazineWork)} />
+      <Route path="about" element={lazyPage(MagazineAbout)} />
+      <Route path="preview/loop" element={lazyPage(LoopPreview)} />
+      <Route path="preview/archive" element={lazyPage(ArchivePreview)} />
+      <Route path="preview/editorial" element={lazyPage(EditorialHome)} />
+      <Route path="preview/rift" element={lazyPage(RiftHome)} />
+      <Route path="preview/rift/work" element={lazyPage(RiftWork)} />
+      {/* Previous full-screen accent homepage, kept for comparison. */}
+      <Route path="preview/stage-home" element={lazyPage(StageHome)} />
+      <Route path="preview/stage-work" element={lazyPage(StageHome)} />
+      <Route path="preview/stage-about" element={lazyPage(StageAbout)} />
       <Route path="projects/surveys-of-consumers" element={lazyPage(RedesignSocCase)} />
       <Route path="projects/luminipet-shopify" element={lazyPage(LuminiStoryPreview)} />
       {RENDERED_CASES.map((slug) => (
@@ -54,12 +72,12 @@ export default function App() {
       ))}
 
       <Route element={<Layout />}>
-        <Route path="about" element={<About />} />
         <Route path="projects" element={<Projects />} />
         <Route path="projects/:slug" element={<CaseStudy />} />
 
         {/* Previous homepage and case studies, kept under /classic. */}
         <Route path="classic" element={<Classic><Home /></Classic>} />
+        <Route path="classic/about" element={<Classic><About /></Classic>} />
         <Route path="classic/projects/:slug" element={<Classic><CaseStudy /></Classic>} />
 
         {/* Earlier LuminiPet comparison previews. */}

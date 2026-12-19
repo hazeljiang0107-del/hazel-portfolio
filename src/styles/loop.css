@@ -1,0 +1,92 @@
+/* Image loop: flush cards in lanes, thin dark gaps, one steady drift. */
+.lm {
+  --h: clamp(130px, 21vh, 250px);
+  --gap: 3px;
+  display: grid;
+  gap: var(--gap);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.lm-lane {
+  overflow: hidden;
+}
+.lm-track {
+  display: flex;
+  width: max-content;
+  animation: lm-run var(--dur, 80s) linear infinite var(--dir, normal);
+  will-change: transform;
+}
+.lm-lane:hover .lm-track,
+.lm-lane:focus-within .lm-track {
+  animation-play-state: paused;
+}
+.lm-card {
+  flex: none;
+  height: var(--h);
+  aspect-ratio: var(--ar);
+  margin-right: var(--gap);
+  background: #1b1b1a;
+  transition: opacity 0.35s ease;
+}
+.lm-card a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lm-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lm:hover .lm-card {
+  opacity: 0.45;
+}
+.lm .lm-card:hover {
+  opacity: 1;
+}
+.lm .lm-card:hover img {
+  transform: scale(1.03);
+}
+@keyframes lm-run {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-track {
+    animation: none;
+  }
+  .lm-lane {
+    overflow-x: auto;
+  }
+}
+
+.lm-intro {
+  padding: clamp(96px, 15vh, 150px) var(--gut) clamp(28px, 5vh, 56px);
+}
+.lm-intro__role {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.lm-intro__tag {
+  max-width: 22em;
+  margin-top: clamp(28px, 6vh, 64px);
+  font: 700 clamp(32px, 4.4vw, 64px) / 0.98 var(--disp);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.rd .rd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

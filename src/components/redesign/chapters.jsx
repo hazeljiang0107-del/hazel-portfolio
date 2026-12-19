@@ -93,34 +93,19 @@ export function Stack({ c }) {
 }
 
 /* ───────────── 03 · Spread ─────────────
- * Three screens start fanned out of one pile; scrolling through the pinned section deals them
- * apart, then a fourth strip rises in. Phones and reduced motion get a swipeable row. */
+ * Equal grid of every screen — no fan pile, no large strip under the row. */
 export function Spread({ c }) {
-  const sec = useRef(null)
-  useTrack(sec, { mode: 'pin', ease: 0.12, rest: 1 })
-  const row = c.items.filter((x) => !x.wide)
-  const wide = c.items.find((x) => x.wide)
   return (
-    <section id={c.id} ref={sec} className="rd-ch rd-spread" aria-labelledby={`${c.id}-t`}>
-      <div className="rd-spread__pin">
-        <ChapterHead c={c} />
-        <div className="rd-spread__stage">
-          <div className="rd-spread__row">
-            {row.map((it, i) => (
-              <figure key={it.src} className="rd-scr" style={{ '--i': i - (row.length - 1) / 2 }}>
-                <Media item={it} />
-                <Caption item={it} />
-              </figure>
-            ))}
-          </div>
-          {wide && (
-            <figure className="rd-spread__hud">
-              <Media item={wide} />
-              <Caption item={wide} />
-            </figure>
-          )}
-        </div>
-      </div>
+    <section id={c.id} className="rd-ch rd-spread" aria-labelledby={`${c.id}-t`}>
+      <ChapterHead c={c} />
+      <ul className="rd-spread__grid">
+        {c.items.map((it, i) => (
+          <li key={it.src || it.poster || `${c.id}-${i}`} className="rd-spread__cell" data-rv>
+            <Media item={it} eager={i < 2} />
+            <Caption item={it} />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

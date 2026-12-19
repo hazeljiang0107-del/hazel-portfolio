@@ -54,7 +54,7 @@ export const projects = [
     order: 1,
     type: 'Team Capstone · Client Project',
     role: 'UX Designer',
-    timeline: 'Sep 2025 – Present',
+    timeline: 'Sep 2025 – May 2026',
     tools: ['Figma', 'Miro', 'Zoom'],
     methods: ['Contextual Inquiry', 'Interviews', 'Competitive Analysis', 'Usability Testing', 'Information Architecture'],
     categories: ['UX Research', 'Product Design', 'Information Architecture'],

@@ -20,10 +20,15 @@ export function Header({ nav = NAV, brand }) {
           {nav.map((n) => (
             <li key={n.label}>
               {n.to ? (
-                <Link to={n.to}>{n.label}</Link>
+                <Link to={n.to} aria-current={n.current ? 'page' : undefined}>
+                  {n.label}
+                </Link>
               ) : n.external ? (
                 <a href={n.href} target="_blank" rel="noopener noreferrer">
                   {n.label}
+                  <span className="rd-nav__ext" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
               ) : (
                 <a href={n.href}>{n.label}</a>

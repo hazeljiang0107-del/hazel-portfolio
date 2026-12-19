@@ -18,7 +18,7 @@ const FONTS =
 
 const WORK_NAV = [
   { label: 'Work', href: '#work' },
-  { label: 'About', to: '/#about' },
+  { label: 'About', to: '/about' },
   { label: 'Resume', href: RESUME_URL, external: true },
   { label: 'Contact', to: '/#contact' },
 ]

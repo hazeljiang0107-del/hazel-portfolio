@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LightboxProvider } from './ui'
 import { Header, Cta } from './Chrome'
 import { Footer } from './Sections'
@@ -11,6 +11,48 @@ const FONTS =
 const BACK = '/'
 const FOOT_WORK = CHAPTERS.map((c) => ({ label: c.title, to: `/work#${c.id}` }))
 
+/** Left section jump menu for a single case study page. */
+function CaseToc({ items }) {
+  const ids = items.map((n) => n.href.replace(/^#/, ''))
+  const [on, setOn] = useState(ids[0])
+
+  useEffect(() => {
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean)
+    if (!els.length) return undefined
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (hit) setOn(hit.target.id)
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.1, 0.35] },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [ids.join('|')])
+
+  return (
+    <nav className="rc-toc" aria-label="On this page">
+      <ol>
+        {items.map((n) => {
+          const id = n.href.replace(/^#/, '')
+          return (
+            <li key={n.href}>
+              <a href={n.href} aria-current={on === id ? 'location' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+      <a className="rc-toc__top" href="#top">
+        ↑ Back to top
+      </a>
+    </nav>
+  )
+}
+
 /**
  * Shared page shell for every redesign case study (/projects/<slug>): fonts,
  * document title, scroll-reveals, a thin reading-progress line, header, footer and the two
@@ -19,6 +61,7 @@ const FOOT_WORK = CHAPTERS.map((c) => ({ label: c.title, to: `/work#${c.id}` }))
 export default function CaseShell({ title, nav, skipTo, children, className = '', fonts }) {
   const root = useRef(null)
   useReveal(root)
+  const toc = (nav || []).filter((n) => typeof n.href === 'string' && n.href.startsWith('#'))
 
   useEffect(() => {
     const prev = document.title
@@ -70,6 +113,7 @@ export default function CaseShell({ title, nav, skipTo, children, className = ''
         </a>
         <div className="rc-read" aria-hidden="true" />
         <Header nav={[{ label: 'All work', to: BACK }, ...nav]} brand={BACK} />
+        {toc.length > 0 && <CaseToc items={toc} />}
         <main>{children}</main>
         <Footer work={FOOT_WORK} />
         <Cta />

@@ -21,7 +21,7 @@ export const COVERS = {
   luminipet: { src: byTo.luminipet.src, w: byTo.luminipet.w, h: byTo.luminipet.h, alt: byTo.luminipet.alt },
   stellantis: { src: byTo.stellantis.src, w: byTo.stellantis.w, h: byTo.stellantis.h, alt: byTo.stellantis.alt },
   zingerman: { src: byTo.zingerman.src, w: byTo.zingerman.w, h: byTo.zingerman.h, alt: byTo.zingerman.alt },
-  'still-here': { src: byTo['still-here'].src, w: byTo['still-here'].w, h: byTo['still-here'].h, alt: byTo['still-here'].alt },
+  'still-here': { src: '/assets/redesign/sh-cover.webp', w: 1600, h: 900, alt: 'Still Here: a man walking at dusk with his phone, beside the Co-Pilot route screen and an HRV warning.' },
   echoes: { src: portal.src, w: portal.width, h: portal.height, alt: portal.alt },
 }
 
@@ -37,3 +37,16 @@ export const HAND = {
 
 /** Masthead ticker: the six project titles, nothing else. */
 export const TICKER = CHAPTERS.map((c) => c.title.replace(/ Redesign$| Shopify Theme System$/, ''))
+
+/** About page lists: same entries as the resume. */
+export const CV = {
+  education: [
+    { when: '2026–28', what: 'MA, Technology, Media, and Learning', where: 'Columbia University' },
+    { when: '2022–26', what: 'BS, Information and BCN', where: 'University of Michigan' },
+  ],
+  experience: [
+    { when: 'Jun–Aug 2026', what: 'UI/UX Design Intern', where: 'Senaura Art · LuminiPet' },
+    { when: 'Oct 2025–Mar 2026', what: 'UX and PM', where: 'Holdless' },
+    { when: 'May–Aug 2024', what: 'UI/UX Design Intern', where: 'YiXin Group, Shanghai' },
+  ],
+}

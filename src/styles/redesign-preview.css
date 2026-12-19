@@ -632,64 +632,52 @@ body:has(.rd) {
   color: #6b6a62;
 }
 
-/* 03 · spread */
+/* 03 · spread — equal tiles, no fan / no rising HUD strip */
 .rd-spread {
-  --p: 1;
-  --cw: min(28vw, 42vh);
-  --hw: min(58vw, 70vh);
-  height: 300vh;
   padding-top: 0;
   margin-top: clamp(40px, 10vh, 120px);
+  padding-bottom: clamp(40px, 8vh, 96px);
 }
-.rd-spread__pin {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+.rd-spread__grid {
+  list-style: none;
+  margin: clamp(28px, 5vh, 48px) 0 0;
+  padding: 0 var(--gut);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px) clamp(16px, 2.2vw, 28px);
+}
+.rd-spread__cell {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: clamp(56px, 8vh, 90px);
+  gap: 10px;
+  min-width: 0;
+}
+.rd-spread__cell .rd-media {
+  /* Beat inline width/height ratios from Shot/Clip so every tile matches. */
+  aspect-ratio: 16 / 10 !important;
+  width: 100% !important;
+  height: auto;
+  max-height: none;
+  display: block;
   overflow: hidden;
+  background: #0c0c0c;
+  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.85);
 }
-.rd-spread__stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(14px, 3vh, 34px);
-  margin-top: clamp(10px, 3vh, 34px);
+.rd-spread__cell .rd-media img,
+.rd-spread__cell .rd-media video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: top center;
 }
-.rd-spread__row {
-  position: relative;
-  width: 100%;
-  height: calc(var(--cw) * 0.75 + 46px);
-}
-.rd-scr {
-  --s: clamp(0, calc(var(--p) * 1.8), 1);
+.rd-spread__cell .rd-media--clip video {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--cw);
-  margin-left: calc(var(--cw) / -2);
-  z-index: calc(3 - var(--i) * var(--i) * 2);
-  transform: translate3d(calc(var(--s) * var(--i) * (var(--cw) + 2.4vw)), calc((1 - var(--s)) * var(--i) * var(--i) * 18px), 0)
-    rotate(calc((1 - var(--s)) * var(--i) * 8deg));
-  will-change: transform;
+  inset: 0;
 }
-.rd-scr .rd-media {
-  box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.9);
-}
-.rd-scr .rd-cap {
-  opacity: var(--s);
-}
-.rd-spread__hud {
-  --hs: clamp(0, calc((var(--p) - 0.5) * 2.4), 1);
-  width: var(--hw);
-  transform: translateY(calc((1 - var(--hs)) * 70px));
-  opacity: var(--hs);
-  will-change: transform, opacity;
-}
-.rd-spread__hud .rd-media {
-  box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.9);
+.rd-spread__cell .rd-cap {
+  opacity: 1;
 }
 
 /* 04 · float */
@@ -1146,56 +1134,9 @@ body:has(.rd) {
     scroll-margin-left: var(--gut);
   }
 
-  .rd-spread {
-    height: auto;
-  }
-  .rd-spread__pin {
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding-top: 0;
-  }
-  .rd-spread__stage {
-    flex-direction: row;
-    align-items: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--gut);
-    scrollbar-width: none;
-    gap: 16px;
-    margin-top: 0;
-    padding: 34px var(--gut) 10px;
-  }
-  .rd-spread__stage::-webkit-scrollbar {
-    display: none;
-  }
-  .rd-spread__row {
-    display: contents;
-  }
-  .rd-scr {
-    position: static;
-    flex: none;
-    width: min(76vw, 420px);
-    margin: 0;
-    transform: none;
-    scroll-snap-align: start;
-  }
-  .rd-scr .rd-cap {
-    opacity: 1;
-  }
-  .rd-spread__hud {
-    flex: none;
-    width: min(88vw, 560px);
-    transform: none;
-    opacity: 1;
-    scroll-snap-align: start;
-  }
-}
-@media (min-width: 801px) and (prefers-reduced-motion: reduce) {
-  .rd-spread__stage {
-    flex-wrap: wrap;
-    justify-content: center;
-    overflow: visible;
+  .rd-spread__grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 }
 
@@ -1339,6 +1280,95 @@ body:has(.rd) {
    Case study — /preview/redesign/surveys-of-consumers  (.rc-*)
    Same ground, type and paper cards as the homepage; reuses .rd-letter, .rd-reel, .rd-media.
    ========================================================================== */
+/* Case study left section menu — always-visible labels, scrollspy (like reference) */
+.rc-toc {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left));
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 9.5rem;
+  pointer-events: none;
+}
+.rc-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: auto;
+}
+.rc-toc a {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  background: none;
+  text-decoration: none;
+  font: 500 11px/1.25 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.34);
+  transition: color 0.2s;
+}
+.rc-toc a:hover,
+.rc-toc a:focus-visible {
+  color: rgba(255, 255, 255, 0.85);
+}
+.rc-toc a[aria-current='location'] {
+  color: #fff;
+}
+.rc-toc__top {
+  pointer-events: auto;
+  margin-left: 14px;
+  font: 500 10px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.28);
+  transition: color 0.2s;
+}
+.rc-toc__top:hover,
+.rc-toc__top:focus-visible {
+  color: #fff;
+}
+.rc .rc-sec,
+.rc #overview,
+.rc #context,
+.rc #outcome,
+.rc #validation,
+.rc #decisions,
+.rc #research-evidence,
+.rc #play,
+.rc #showcase,
+.rc #systems,
+.rc #priorities,
+.rc #find,
+.rc #trust,
+.rc #identity,
+.rc #delivered,
+.rc #field-research,
+.rc #design-response,
+.rc #research {
+  scroll-margin-top: 88px;
+}
+@media (min-width: 1101px) {
+  .rc {
+    --gut: max(11.5rem, clamp(20px, 8vw, 200px));
+  }
+}
+@media (max-width: 1100px) {
+  .rc-toc {
+    display: none;
+  }
+}
+
 .rc-read {
   position: fixed;
   inset: 0 0 auto 0;

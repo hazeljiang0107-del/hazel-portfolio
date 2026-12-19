@@ -25,10 +25,9 @@ const PV = '/assets/preview/'
 const LV = '/assets/luminipet/visual/'
 
 export const NAV = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
+  { label: 'Work', to: '/work' },
+  { label: 'About', to: '/about' },
   { label: 'Resume', href: RESUME_URL, external: true },
-  { label: 'Contact', href: '#contact' },
 ]
 
 const head = (slug, n, id) => ({
@@ -37,6 +36,7 @@ const head = (slug, n, id) => ({
   slug,
   title: P[slug].title,
   role: P[slug].role,
+  kind: P[slug].type,
   when: P[slug].timeline,
   line: P[slug].tagline,
 })
@@ -46,7 +46,7 @@ const img = (src, w, h, alt, cap, tag, extra = {}) => ({ kind: 'img', src, width
 export const CHAPTERS = [
   {
     ...head('surveys-of-consumers', '01', 'soc'),
-    mech: 'reel',
+    mech: 'spread',
     mine: 'Led interview synthesis and information architecture. Co-owned search results, reports browse and the V1 → V2 handoff.',
     links: [{ label: 'Read case study', to: '/projects/surveys-of-consumers' }],
     items: [
@@ -60,7 +60,6 @@ export const CHAPTERS = [
         cap: 'Prototype walkthrough',
         tag: 'Recording',
       },
-      img('/assets/soc/figma/affinity-trifold.png', 796, 470, 'Laptop mockup showing a large affinity map of colored sticky notes.', 'Interview synthesis · I led', 'Composite'),
       img('/assets/soc/figma/sitemap-trifold.png', 614, 380, 'Proposed sitemap diagram with color-coded groups and an out-of-scope region.', 'Information architecture · I led', 'Diagram'),
       img(`${A}soc-search.webp`, 1600, 1000, 'Prototype search results page: a filter column, a result count and a list of matching reports.', 'Search results · co-owned', 'Prototype'),
       img(`${A}soc-reports.webp`, 1600, 1000, 'Prototype reports page: tabs for report types and a list of monthly releases, special reports and papers.', 'Reports browse · co-owned', 'Prototype'),
@@ -70,7 +69,7 @@ export const CHAPTERS = [
   },
   {
     ...head('luminipet-shopify', '02', 'luminipet'),
-    mech: 'reel',
+    mech: 'spread',
     mine: 'Owned the information architecture and the front-end build: navigation, four product templates, homepage sections.',
     links: [{ label: 'Read case study', to: '/projects/luminipet-shopify' }],
     items: [
@@ -141,7 +140,7 @@ export const CHAPTERS = [
   },
   {
     ...head('zingerman-deli', '04', 'zingerman'),
-    mech: 'reel',
+    mech: 'spread',
     mine: 'Solo, end to end: heuristics, competitive review, usability testing (n=3), and a hi-fi prototype.',
     links: [{ label: 'Read case study', to: '/projects/zingerman-deli' }],
     items: [
@@ -154,7 +153,7 @@ export const CHAPTERS = [
   },
   {
     ...head('still-here', '05', 'still-here'),
-    mech: 'reel',
+    mech: 'spread',
     dark: true,
     mine: 'End to end: field synthesis, problem framing, hi-fi app flows and a working Arduino glove prototype.',
     links: [{ label: 'Read case study', to: '/projects/still-here' }],
@@ -170,7 +169,7 @@ export const CHAPTERS = [
   },
   {
     ...head('echoes-you-can-touch', '06', 'echoes'),
-    mech: 'frames',
+    mech: 'spread',
     mine: 'Solo design and Unity build: hub layout, portal loop, environmental storytelling, XR interaction and a palm-haptic prototype.',
     links: [{ label: 'Read case study', to: '/projects/echoes-you-can-touch' }],
     items: [
@@ -204,16 +203,16 @@ export const COLLAGE = [
 export const ABOUT = {
   portrait: SITE.portrait,
   portraitAlt: 'Hazel Jiang on a bridge in Rome',
-  // verbatim from src/pages/About.jsx
+  // facts from public/resume.pdf
   paras: [
-    'UX and product design student at Michigan — User Experience Design plus Biopsychology, Cognition, and Neuroscience. I design for what people feel and need under real constraints.',
-    'Capstone with ISR on Surveys of Consumers, automotive IVI with Stellantis, e-commerce with Zingerman’s, and healthcare wearables. UI/UX intern at Yixin Group in Shanghai.',
+    'I’m a UX / product designer. I studied Information and Biopsychology, Cognition, and Neuroscience at the University of Michigan, and I’m now in the MA program in Technology, Media, and Learning at Columbia University.',
+    'Recent work: a search-first redesign of U-M’s Surveys of Consumers sites, a Shopify storefront built from 0 to 1 for LuminiPet, an AR head-up display concept for a Stellantis brief, and an AI calling assistant at Holdless. Before that, I was a UI/UX intern at YiXin Group in Shanghai.',
   ],
   facts: [
-    ['Now', `${SITE.status}, ${SITE.subline.split('·').pop().trim()}`],
-    ['School', `${SITE.education.school}, ${SITE.education.years}`],
-    ['Intern', `${SITE.experience.role}, ${SITE.experience.company}, ${SITE.experience.dates}`],
-    ['Intern', `${P['luminipet-shopify'].role}, ${P['luminipet-shopify'].timeline}`],
+    ['Now', 'MA, Technology, Media, and Learning · Columbia University · 2026–2028'],
+    ['School', 'BS, Information and BCN · University of Michigan · 2022–2026'],
+    ['Intern', 'UI/UX Design Intern · Senaura Art (LuminiPet) · Jun–Aug 2026'],
+    ['Intern', 'UI/UX Design Intern · YiXin Group · May–Aug 2024'],
   ],
 }
 
@@ -226,7 +225,7 @@ export const FOOTER = {
   ],
   site: [
     { label: 'Home', to: '/' },
-    { label: 'About page', to: '/about' },
-    { label: 'All projects', to: '/work' },
+    { label: 'Work', to: '/work' },
+    { label: 'About', to: '/about' },
   ],
 }

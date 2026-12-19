@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Arrow, LightboxProvider, HeadCtx } from '../../components/redesign/ui'
 import { Header, Cta } from '../../components/redesign/Chrome'
 import { Footer } from '../../components/redesign/Sections'
@@ -15,21 +15,22 @@ import '../../styles/redesign-preview.css'
 import '../../styles/magazine.css'
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap'
+  'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap'
 
 const HOME_NAV = [
   { label: 'Work', to: '/work' },
-  { label: 'About', href: '#about' },
+  { label: 'About', to: '/about' },
   { label: 'Resume', href: RESUME_URL, external: true },
   { label: 'Contact', href: '#contact' },
 ]
 
 /**
- * Live homepage — printed magazine with a collaged desk: About letter + polaroid on the
+ * Live homepage — printed magazine with a collaged desk: the portrait polaroid on the
  * cover, postcards, clipped-note takeaways, torn paper, tape, stamps and handwriting.
  */
 export default function MagazineHome() {
   const root = useRef(null)
+  const navigate = useNavigate()
   useReveal(root)
 
   useEffect(() => {
@@ -40,13 +41,14 @@ export default function MagazineHome() {
     document.head.appendChild(font)
     document.documentElement.classList.add('rd-root')
     const id = window.location.hash.slice(1)
-    if (!id) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (id === 'about') navigate('/about', { replace: true })
+    else if (!id) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
     return () => {
       font.remove()
       document.documentElement.classList.remove('rd-root')
     }
-  }, [])
+  }, [navigate])
 
   return (
     <LightboxProvider>

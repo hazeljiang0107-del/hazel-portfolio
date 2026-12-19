@@ -134,9 +134,9 @@ function FLink({ l }) {
   return <a href={l.href}>{l.label}</a>
 }
 
-export function Footer({ work = FOOTER.work }) {
+export function Footer({ work = FOOTER.work, id = 'contact' }) {
   return (
-    <footer id="contact" className="rd-foot">
+    <footer id={id || undefined} className="rd-foot">
       <div className="rd-foot__cols">
         <nav aria-label="Projects">
           <h2>Work</h2>
